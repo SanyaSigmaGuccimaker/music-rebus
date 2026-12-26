@@ -1,0 +1,64 @@
+{
+  "name": "music-rebus",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Музыкальный ребус — шоу-игра для ведущего и гостей: 4 тура, 20 песен, 80 карточек.",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "build:exe": "npm run build && electron-builder --win portable --x64 --publish never",
+    "electron:start": "npm run build && electron ."
+  },
+  "build": {
+    "appId": "ru.mlai.music-rebus",
+    "productName": "Музыкальный ребус",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "npmRebuild": false,
+    "publish": [],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Music-Rebus-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "Music-Rebus-${version}.exe"
+    }
+  },
+  "dependencies": {
+    "@fontsource/caveat": "^5.2.5",
+    "@fontsource/onest": "^5.2.5",
+    "@fontsource/unbounded": "^5.2.5",
+    "lucide-react": "^0.545.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@neutralinojs/neu": "^11.8.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^6.0.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^4.0.0"
+  }
+}

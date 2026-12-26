@@ -1,0 +1,146 @@
+{
+  "source": "30-секундные официальные превью Apple Music (iTunes Search API)",
+  "note": "Клипы используются в демонстрационных целях; для публичного коммерческого показа нужна лицензия правообладателей.",
+  "songs": [
+    {
+      "id": "bee",
+      "title": "Пчеловод",
+      "artist": "RASA",
+      "year": "2019",
+      "file": "audio/bee.mp3"
+    },
+    {
+      "id": "sun",
+      "title": "Солнце Монако",
+      "artist": "Люся Чеботина",
+      "year": "2021",
+      "file": "audio/sun.mp3"
+    },
+    {
+      "id": "cry",
+      "title": "Плачу на техно",
+      "artist": "Cream Soda & Хлеб",
+      "year": "2020",
+      "file": "audio/cry.mp3"
+    },
+    {
+      "id": "eagle",
+      "title": "Орлы или вороны",
+      "artist": "Максим Фадеев & Григорий Лепс",
+      "year": "2017",
+      "file": "audio/eagle.mp3"
+    },
+    {
+      "id": "malo",
+      "title": "Мало половин",
+      "artist": "Ольга Бузова",
+      "year": "2018",
+      "file": "audio/malo.mp3"
+    },
+    {
+      "id": "kroshka",
+      "title": "Крошка моя",
+      "artist": "Руки Вверх!",
+      "year": "1998",
+      "file": "audio/kroshka.mp3"
+    },
+    {
+      "id": "puh",
+      "title": "Тополиный пух",
+      "artist": "Иванушки International",
+      "year": "1997",
+      "file": "audio/puh.mp3"
+    },
+    {
+      "id": "voyna",
+      "title": "Как на войне",
+      "artist": "Агата Кристи",
+      "year": "1993",
+      "file": "audio/voyna.mp3"
+    },
+    {
+      "id": "vlad",
+      "title": "Владивосток 2000",
+      "artist": "Мумий Тролль",
+      "year": "1997",
+      "file": "audio/vlad.mp3"
+    },
+    {
+      "id": "london",
+      "title": "Лондон, гудбай",
+      "artist": "Кар-Мэн",
+      "year": "1991",
+      "file": "audio/london.mp3"
+    },
+    {
+      "id": "milion",
+      "title": "Миллион алых роз",
+      "artist": "Алла Пугачёва",
+      "year": "1982",
+      "file": "audio/milion.mp3"
+    },
+    {
+      "id": "ochi",
+      "title": "Очи чёрные",
+      "artist": "Фёдор Шаляпин",
+      "year": "XIX век",
+      "file": "audio/ochi.mp3"
+    },
+    {
+      "id": "shalandy",
+      "title": "Шаланды, полные кефали",
+      "artist": "Марк Бернес",
+      "year": "1943",
+      "file": "audio/shalandy.mp3"
+    },
+    {
+      "id": "parovoz",
+      "title": "Постой, паровоз",
+      "artist": "Юрий Никулин",
+      "year": "1965",
+      "file": "audio/parovoz.mp3"
+    },
+    {
+      "id": "noch",
+      "title": "Тёмная ночь",
+      "artist": "Марк Бернес",
+      "year": "1943",
+      "file": "audio/noch.mp3"
+    },
+    {
+      "id": "zemlyak",
+      "title": "Земляк",
+      "artist": "Koss & ПЛУТТО",
+      "year": "2026",
+      "file": "audio/zemlyak.m4a"
+    },
+    {
+      "id": "ukrast",
+      "title": "Украсть тебя",
+      "artist": "МАЯК X",
+      "year": "2026",
+      "file": "audio/ukrast.m4a"
+    },
+    {
+      "id": "ukroet",
+      "title": "Нас укроет ночь",
+      "artist": "MACAN & Kiliana",
+      "year": "2026",
+      "file": "audio/ukroet.m4a"
+    },
+    {
+      "id": "reyvy",
+      "title": "Рейвы под берёзою",
+      "artist": "BABONKI & QUATTROTEQUE",
+      "year": "2026",
+      "file": "audio/reyvy.m4a"
+    },
+    {
+      "id": "pchelki",
+      "title": "Кто пчелок уважает",
+      "artist": "stimulvibe",
+      "year": "2025",
+      "file": "audio/pchelki.m4a"
+    }
+  ]
+}

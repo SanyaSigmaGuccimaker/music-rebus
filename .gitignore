@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-neu
+release
+*.log
+.DS_Store
+.mlai
