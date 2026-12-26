@@ -45,12 +45,13 @@ describe('content of Music Rebus', () => {
     const byId = Object.fromEntries(songs.map((song) => [song.id, song]));
     expect(byId.eagle.artist).toBe('Максим Фадеев & Григорий Лепс');
     expect(byId.eagle.year).toBe('2017');
-    expect(byId.nravishsya.artist).toBe('Чёрный капитал & Елена Народная');
-    expect(byId.nravishsya.year).toBe('2026');
-    expect(byId.feniks.artist).toBe('BEARWOLF');
-    expect(byId.iskat.artist).toBe('Женя Трофимов, Комната культуры & MONA');
-    expect(byId.moment.year).toBe('2026');
-    expect(byId.vmeste.artist).toBe('Баста & AMCHI');
+    expect(byId.jet.artist).toBe('MACAN & YASMI');
+    expect(byId.jet.year).toBe('2025');
+    expect(byId.dinastiya.artist).toBe('VILLIAN & madk1d');
+    expect(byId.dinastiya.year).toBe('2026');
+    expect(byId.shade.artist).toBe('By Индия, Xcho & МОТ');
+    expect(byId.pchelki.artist).toBe('stimulvibe');
+    expect(byId.bank.artist).toBe('ICEGERGERT & Zivert');
     expect(byId.sun.year).toBe('2021');
   });
 
@@ -66,7 +67,7 @@ describe('content of Music Rebus', () => {
 
   it('wraps indices when navigating', () => {
     expect(getSong(0, 0).id).toBe('bee');
-    expect(getSong(3, 4).id).toBe('vmeste');
+    expect(getSong(3, 4).id).toBe('bank');
     expect(getSong(4, 5).id).toBe('bee');
   });
 });
