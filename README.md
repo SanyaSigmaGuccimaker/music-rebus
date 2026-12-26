@@ -6,14 +6,14 @@
 
 Готовая сборка для Windows x64 (портативная, без установки):
 
-[Music-Rebus-1.0.0.exe](https://github.com/SanyaSigmaGuccimaker/music-rebus/releases/download/v1.0.0/Music-Rebus-1.0.0.exe) — 168 МБ
+[Music-Rebus-1.1.0.exe](https://github.com/SanyaSigmaGuccimaker/music-rebus/releases/download/v1.1.0/Music-Rebus-1.1.0.exe) — 168 МБ
 
 ## Туры
 
 1. Горячий эфир — хиты Европы Плюс
 2. Золотые девяностые — хиты 90-х
 3. Ресторан и кабаре — ресторанно-кабацкие песни
-4. ТикТок-вирус — хиты TikTok 2025–2026
+4. ТикТок-вирус — хиты TikTok 2026: «Нравишься», «Феникс», «Искать тебя», «Давай ловить момент», «Буду всегда с тобой»
 
 ## Запуск из исходников
 

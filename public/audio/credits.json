@@ -108,39 +108,39 @@
       "file": "audio/noch.mp3"
     },
     {
-      "id": "zemlyak",
-      "title": "Земляк",
-      "artist": "Koss & ПЛУТТО",
+      "id": "nravishsya",
+      "title": "Нравишься",
+      "artist": "Чёрный капитал & Елена Народная",
       "year": "2026",
-      "file": "audio/zemlyak.m4a"
+      "file": "audio/nravishsya.m4a"
     },
     {
-      "id": "ukrast",
-      "title": "Украсть тебя",
-      "artist": "МАЯК X",
+      "id": "feniks",
+      "title": "Феникс",
+      "artist": "BEARWOLF",
       "year": "2026",
-      "file": "audio/ukrast.m4a"
+      "file": "audio/feniks.m4a"
     },
     {
-      "id": "ukroet",
-      "title": "Нас укроет ночь",
-      "artist": "MACAN & Kiliana",
+      "id": "iskat",
+      "title": "Искать тебя",
+      "artist": "Женя Трофимов, Комната культуры & MONA",
       "year": "2026",
-      "file": "audio/ukroet.m4a"
+      "file": "audio/iskat.m4a"
     },
     {
-      "id": "reyvy",
-      "title": "Рейвы под берёзою",
-      "artist": "BABONKI & QUATTROTEQUE",
+      "id": "moment",
+      "title": "Давай ловить момент",
+      "artist": "SUNOV",
       "year": "2026",
-      "file": "audio/reyvy.m4a"
+      "file": "audio/moment.m4a"
     },
     {
-      "id": "pchelki",
-      "title": "Кто пчелок уважает",
-      "artist": "stimulvibe",
-      "year": "2025",
-      "file": "audio/pchelki.m4a"
+      "id": "vmeste",
+      "title": "Буду всегда с тобой",
+      "artist": "Баста & AMCHI",
+      "year": "2026",
+      "file": "audio/vmeste.m4a"
     }
   ]
 }

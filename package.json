@@ -1,7 +1,7 @@
 {
   "name": "music-rebus",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Музыкальный ребус — шоу-игра для ведущего и гостей: 4 тура, 20 песен, 80 карточек.",
   "type": "module",
   "main": "electron/main.cjs",
