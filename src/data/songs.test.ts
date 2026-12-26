@@ -27,6 +27,11 @@ describe('content of Music Rebus', () => {
     }
   });
 
+  it('never repeats the same photo across all 80 tiles', () => {
+    const imgs = TOURS.flatMap((tour) => tour.songs.flatMap((song) => song.tiles.map((tile) => tile.img)));
+    expect(new Set(imgs).size).toBe(80);
+  });
+
   it('keeps song ids and titles unique and fills host context', () => {
     const songs = TOURS.flatMap((tour) => tour.songs);
     expect(new Set(songs.map((song) => song.id)).size).toBe(20);

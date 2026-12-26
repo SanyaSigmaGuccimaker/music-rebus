@@ -6,7 +6,7 @@
 
 Готовая сборка для Windows x64 (портативная, без установки):
 
-[Music-Rebus-1.2.0.exe](https://github.com/SanyaSigmaGuccimaker/music-rebus/releases/download/v1.2.0/Music-Rebus-1.2.0.exe) — 168 МБ
+[Music-Rebus-1.3.0.exe](https://github.com/SanyaSigmaGuccimaker/music-rebus/releases/download/v1.3.0/Music-Rebus-1.3.0.exe) — 168 МБ
 
 ## Туры
 
