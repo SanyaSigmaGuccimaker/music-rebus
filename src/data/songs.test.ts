@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { existsSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { TOURS, TOTAL_SONGS, audioUrl, getSong } from './songs';
+import { TOURS, TOTAL_SONGS, audioUrl, getSong, tileArt } from './songs';
 
 describe('content of Music Rebus', () => {
   it('has 4 tours with 5 songs each', () => {
@@ -15,21 +15,18 @@ describe('content of Music Rebus', () => {
     expect(TOTAL_SONGS).toBe(20);
   });
 
-  it('has 80 tiles: 4 pictures for every song', () => {
+  it('has 80 tiles: 4 cartoon pictures for every song', () => {
     const tiles = TOURS.flatMap((tour) => tour.songs.flatMap((song) => song.tiles));
     expect(tiles).toHaveLength(80);
     for (const tile of tiles) {
-      expect(tile.img, `no photo for ${tile.label}`).toBeTruthy();
-      const file = resolve(process.cwd(), 'public', tile.img as string);
-      expect(existsSync(file), `missing ${file}`).toBe(true);
-      expect(statSync(file).size).toBeGreaterThan(10_000);
+      expect(tileArt(tile), `no picture for ${tile.label}`).toBeTruthy();
       expect(tile.label.trim().length).toBeGreaterThan(0);
     }
   });
 
-  it('never repeats the same photo across all 80 tiles', () => {
-    const imgs = TOURS.flatMap((tour) => tour.songs.flatMap((song) => song.tiles.map((tile) => tile.img)));
-    expect(new Set(imgs).size).toBe(80);
+  it('never repeats the same picture across all 80 tiles', () => {
+    const arts = TOURS.flatMap((tour) => tour.songs.flatMap((song) => song.tiles.map((tile) => tileArt(tile))));
+    expect(new Set(arts).size).toBe(80);
   });
 
   it('keeps song ids and titles unique and fills host context', () => {

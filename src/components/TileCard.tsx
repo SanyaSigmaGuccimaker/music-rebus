@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { RebusTile } from '../data/songs';
+import { tileArt, type RebusTile } from '../data/songs';
 import { RebusArt } from './RebusArt';
 import { TileIcon } from './TileIcon';
 
@@ -14,19 +14,22 @@ export function TileCard({
   delay?: number;
   size?: 'normal' | 'small';
 }) {
+  const art = tileArt(tile);
   return (
     <div
-      className={`tile tile--${tile.tone} tile--${size}${tile.img ? ' tile--photo' : ''}`}
+      className={`tile tile--${tile.tone} tile--${size}`}
       style={{ '--delay': `${delay}ms` } as CSSProperties}
       aria-label={`Картинка ${index + 1}: ${tile.label}${tile.op ? `, действие ${tile.op}` : ''}`}
     >
       <div className="tile-inner">
-        {tile.img ? (
+        {art ? (
+          <div className="tile-art">
+            <RebusArt art={art} />
+          </div>
+        ) : tile.img ? (
           <img className="tile-photo" src={tile.img} alt="" draggable={false} />
         ) : (
-          <div className="tile-art">
-            {tile.art ? <RebusArt art={tile.art} /> : tile.icon ? <TileIcon name={tile.icon} /> : null}
-          </div>
+          <div className="tile-art">{tile.icon ? <TileIcon name={tile.icon} /> : null}</div>
         )}
         {tile.op ? <span className="tile-op">{tile.op}</span> : null}
       </div>

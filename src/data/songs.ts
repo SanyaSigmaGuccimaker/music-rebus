@@ -2,7 +2,11 @@ export type TileArt =
   | 'bee' | 'hive' | 'honey' | 'sun' | 'monaco' | 'roulette' | 'yacht' | 'cry' | 'bread' | 'eagle' | 'fork' | 'crow' | 'flock' | 'melon' | 'orange' | 'heartHalf'
   | 'handHeart' | 'handsUp' | 'poplar' | 'fluff' | 'compare' | 'helmet' | 'tank' | 'bridge' | 'calendar2000' | 'bigben' | 'wave'
   | 'million' | 'roses' | 'twoEyes' | 'blackSwatch' | 'romance' | 'boat' | 'mullet' | 'sailor' | 'stop' | 'locomotive' | 'rails' | 'semaphore' | 'moonNight' | 'curtain' | 'letter'
-  | 'berry' | 'raspberry' | 'phoneHeart' | 'singer' | 'bliss' | 'pointYou' | 'net' | 'phoneDance' | 'dragee' | 'pharma' | 'sigma' | 'glove' | 'duo' | 'ruble' | 'micRap';
+  | 'berry' | 'raspberry' | 'phoneHeart' | 'singer' | 'bliss' | 'pointYou' | 'net' | 'phoneDance' | 'dragee' | 'pharma' | 'sigma' | 'glove' | 'duo' | 'ruble' | 'micRap'
+  | 'jetPlane' | 'emiratesTower' | 'snowCloud' | 'snowFlame' | 'king' | 'prince' | 'castle' | 'crown' | 'dancer' | 'nightDancer' | 'headVoices' | 'padlock'
+  | 'winterIce' | 'beeValenki' | 'sleepyComb' | 'beeHeart' | 'bankHouse' | 'queenAce' | 'sunriseBridge' | 'fireworks'
+  | 'waterSplash' | 'djTechno' | 'lowBattery' | 'babyFace' | 'cassette' | 'sunHeat' | 'july' | 'campfire' | 'train' | 'anchorPort' | 'bus' | 'rain'
+  | 'painter' | 'singerMic' | 'eye' | 'fullBasket' | 'guitar' | 'sodaCup';
 
 export type IconName =
   | 'Waves' | 'Headphones' | 'CupSoda' | 'BatteryLow' | 'Baby' | 'CassetteTape' | 'Sun' | 'Users' | 'Flame' | 'TrainFront' | 'Anchor'
@@ -17,6 +21,29 @@ export interface RebusTile {
   label: string;
   op?: string;
   tone: TileTone;
+}
+
+const ICON_ART: Partial<Record<IconName, TileArt>> = {
+  Waves: 'waterSplash',
+  CupSoda: 'sodaCup',
+  BatteryLow: 'lowBattery',
+  Baby: 'babyFace',
+  CassetteTape: 'cassette',
+  Sun: 'sunHeat',
+  Flame: 'campfire',
+  TrainFront: 'train',
+  Anchor: 'anchorPort',
+  Bus: 'bus',
+  CloudRain: 'rain',
+  Palette: 'painter',
+  MicVocal: 'singerMic',
+  Eye: 'eye',
+  ShoppingBasket: 'fullBasket',
+  Guitar: 'guitar',
+};
+
+export function tileArt(tile: RebusTile): TileArt | undefined {
+  return tile.art ?? (tile.icon ? ICON_ART[tile.icon] : undefined);
 }
 
 export interface Song {
@@ -110,11 +137,11 @@ export const TOURS: Tour[] = [
         year: '2020',
         tiles: [
           { img: 'stock/woman-tears.jpg', art: 'cry', label: 'плачу', op: '+', tone: 'sky' },
-          { img: 'stock/headphones.jpg', icon: 'Headphones', label: 'наушники', op: '=', tone: 'violet' },
+          { art: 'djTechno', label: 'техно', op: '=', tone: 'violet' },
           { img: 'stock/bread-loaf.jpg', art: 'bread', label: 'хлеб', tone: 'amber' },
           { img: 'stock/soda-drink.jpg', icon: 'CupSoda', label: 'газировка', tone: 'coral' },
         ],
-        derivation: 'ПЛАЧУ + НА ТЕХНО. Буханка — участник «Хлеб», а сливочная газировка — Cream Soda.',
+        derivation: 'ПЛАЧУ (слёзы) + ТЕХНО (диджей с колонками) = «Плачу на техно». Буханка — участник «Хлеб», а сливочная газировка — Cream Soda.',
         context: 'Совместная версия Cream Soda и Хлеба, вышедшая в 2020 году. Название буквально описывает настроение: грустно, но танцевать хочется.',
         hostScript: 'Если вам грустно, но ноги сами идут в пляс — этот ребус для вас. Кто прячется за буханкой и стаканом газировки?',
         hook: 'Слёзы под наушники, а рядом — дуэт со странными именами.',
@@ -198,13 +225,13 @@ export const TOURS: Tour[] = [
         tiles: [
           { img: 'stock/poplar-tree.jpg', art: 'poplar', label: 'тополь', op: '+', tone: 'lime' },
           { img: 'stock/poplar-fluff.jpg', art: 'fluff', label: 'пух', op: '=', tone: 'sky' },
-          { img: 'stock/summer-heat.jpg', icon: 'Sun', label: 'жара', tone: 'amber' },
-          { img: 'stock/three-friends.jpg', icon: 'Users', label: 'трио', tone: 'coral' },
+          { art: 'sunHeat', label: 'жара', tone: 'amber' },
+          { art: 'july', label: 'июль', tone: 'coral' },
         ],
-        derivation: 'ТОПОЛЬ + ПУХ. Солнце — это «жара, июль», а трио напоминает об «Иванушках International».',
-        context: 'Летний хит группы «Иванушки International», вышедший в 1997 году. Строка про жару и июль знакома даже тем, кто не помнит остальной текст.',
-        hostScript: 'Лето, город, белый пух летит в лицо. Кто поёт эту песню втроём?',
-        hook: 'Дерево + белый пух + жара + трио.',
+        derivation: 'ТОПОЛЬ + ПУХ = ТОПОЛИНЫЙ ПУХ. Солнце с термометром — это «жара», листок календаря с цифрой 7 — «июль»: припев «Тополиный пух, жара, июль».',
+        context: 'Летний хит группы «Иванушки International», вышедший в 1997 году. Строка «Тополиный пух, жара, июль» знакома даже тем, кто не помнит остальной текст.',
+        hostScript: 'Дерево, белый пух, палящее солнце и листок календаря с цифрой 7. Какая летняя песня начинается этими словами?',
+        hook: 'Тополь + пух + жара + июль.',
       },
       {
         id: 'voyna',
@@ -386,15 +413,15 @@ export const TOURS: Tour[] = [
         artist: 'MACAN & YASMI',
         year: '2025',
         tiles: [
-          { img: 'stock/jet-plane.jpg', label: 'самолёт', op: '+', tone: 'amber' },
-          { img: 'stock/jet-flight.jpg', label: 'крыло', op: '+', tone: 'sky' },
-          { img: 'stock/jet-speed.jpg', label: 'скорость', op: '=', tone: 'coral' },
-          { img: 'stock/jet-sky.jpg', label: 'небо', tone: 'violet' },
+          { art: 'jetPlane', label: 'реактивный самолёт', tone: 'amber' },
+          { art: 'emiratesTower', label: 'небоскрёб в Дубае', tone: 'sky' },
+          { art: 'snowCloud', label: 'туча со снегом', tone: 'coral' },
+          { art: 'snowFlame', label: 'огонь и снежинка', tone: 'violet' },
         ],
-        derivation: 'САМОЛЁТ + КРЫЛО + СКОРОСТЬ = JET. «Jet» по-английски — реактивный самолёт: взлетает, набирает скорость и уходит в небо.',
-        context: '«Jet» — трек MACAN и YASMI из альбома BRATLAND (2025), который завирусился в коротких видео как звук про скорость и взлёт.',
-        hostScript: 'Самолёт, крыло, скорость и небо. Какое короткое английское слово всё это объединяет?',
-        hook: 'Самолёт + крыло + скорость = реактивный.',
+        derivation: 'Четыре картинки — весь припев: «Джеб, ушёл, джеб, ушёл — джет» (реактивный самолёт), «Меня укачает Emirates» (небоскрёб в Дубае), «Небо роняет снег, но я могу его поджечь» (туча со снегом и огонь). Ответ — Jet.',
+        context: '«Jet» — трек MACAN и YASMI из альбома BRATLAND (2025); в коротких видео его узнают по припеву про Emirates и снег, который можно поджечь.',
+        hostScript: 'Реактивный самолёт, небоскрёб в Дубае, снег из тучи и огонь. Вспомните припев: «Джеб, ушёл — джет, меня укачает Emirates, небо роняет снег, но я могу его поджечь». Что это за трек?',
+        hook: 'Самолёт + Эмираты + снег + огонь = Jet.',
       },
       {
         id: 'dinastiya',
@@ -402,14 +429,14 @@ export const TOURS: Tour[] = [
         artist: 'VILLIAN & madk1d',
         year: '2026',
         tiles: [
-          { img: 'stock/dynasty-kings.jpg', label: 'король', op: '+', tone: 'amber' },
-          { img: 'stock/dynasty-family.jpg', label: 'наследник', op: '+', tone: 'coral' },
-          { img: 'stock/dynasty-castle.jpg', label: 'замок', op: '=', tone: 'mint' },
-          { img: 'stock/dynasty-royal.jpg', label: 'королева', tone: 'violet' },
+          { art: 'king', label: 'король', tone: 'amber' },
+          { art: 'prince', label: 'наследник', tone: 'coral' },
+          { art: 'castle', label: 'замок', tone: 'mint' },
+          { art: 'crown', label: 'корона', tone: 'violet' },
         ],
-        derivation: 'КОРОЛЬ + НАСЛЕДНИК + ЗАМОК = ДИНАСТИЯ. Король, его наследник и родовой замок — вот что такое династия.',
+        derivation: 'КОРОЛЬ + НАСЛЕДНИК + ЗАМОК = ДИНАСТИЯ. Король в короне, его наследник-принц, родовой замок и корона — род, который держится поколениями.',
         context: '«ДИНАСТИЯ» — трек VILLIAN и madk1d из альбома «Красивое Зло» (2026), один из топовых русских хитов декабря 2026 года.',
-        hostScript: 'Король, наследник, замок и королева. Как называют род, который держится поколениями?',
+        hostScript: 'Король, наследник, замок и корона. Как называют род, который держится поколениями?',
         hook: 'Король + наследник + замок = род.',
       },
       {
@@ -418,15 +445,15 @@ export const TOURS: Tour[] = [
         artist: 'By Индия, Xcho & МОТ',
         year: '2026',
         tiles: [
-          { img: 'stock/shade-dance.jpg', label: 'танец', op: '+', tone: 'amber' },
-          { img: 'stock/shade-india.jpg', label: 'Индия', op: '+', tone: 'coral' },
-          { img: 'stock/shade-woman.jpg', label: 'красавица', op: '=', tone: 'rose' },
-          { img: 'stock/shade-jewelry.jpg', label: 'украшения', tone: 'violet' },
+          { art: 'dancer', label: 'девушка танцует', tone: 'amber' },
+          { art: 'nightDancer', label: 'танец во тьме', tone: 'violet' },
+          { art: 'headVoices', label: 'голоса в голове', tone: 'coral' },
+          { art: 'padlock', label: 'пароли', tone: 'mint' },
         ],
-        derivation: 'ТАНЕЦ + ИНДИЯ + КРАСАВИЦА + УКРАШЕНИЯ = «Шадэ». Восточный танец, индийские мотивы, красавица в красном и золотые украшения — так звучит хит By Индия, Xcho и МОТ.',
+        derivation: 'Весь припев на четырёх картинках: «Она танцует под «Шадэ», танцы — прямо на мне, танцы прямо во тьме», «о чём эти голоса поют в её голове?», «помнишь ли ты пароли?». Девушка в танце, силуэт во тьме, голоса-ноты в голове и замок с паролем — это «Шадэ».',
         context: '«Шадэ» — совместный трек By Индия, Xcho и МОТ 2026 года: афро-хаус с восточным настроением, который танцуют в каждом втором коротком видео.',
-        hostScript: 'Танец, Индия, красавица в красном и золотые украшения. Как называется этот хит?',
-        hook: 'Танец + Индия + украшения.',
+        hostScript: 'Девушка танцует, танцует прямо в темноте, у неё в голове голоса-ноты, а ты не помнишь пароли. Что она танцует?',
+        hook: 'Танец + тьма + голоса + пароли.',
       },
       {
         id: 'pchelki',
@@ -434,15 +461,15 @@ export const TOURS: Tour[] = [
         artist: 'stimulvibe',
         year: '2025',
         tiles: [
-          { img: 'stock/pchelki-bee.jpg', label: 'пчёлка', op: '+', tone: 'amber' },
-          { img: 'stock/pchelki-hive.jpg', label: 'улей', op: '+', tone: 'mint' },
-          { img: 'stock/pchelki-honey.jpg', label: 'мёд', op: '=', tone: 'coral' },
-          { img: 'stock/pchelki-flower.jpg', label: 'ромашки', tone: 'rose' },
+          { art: 'winterIce', label: 'зима и лёд на лужах', tone: 'sky' },
+          { art: 'beeValenki', label: 'пчёлы в валенках', tone: 'amber' },
+          { art: 'sleepyComb', label: 'пчёлы спят в сотах', tone: 'coral' },
+          { art: 'beeHeart', label: 'пчёлка с сердцем', tone: 'rose' },
         ],
-        derivation: 'ПЧЁЛКА + УЛЕЙ + МЁД + РОМАШКИ = «Кто пчелок уважает». Тот, кто уважает пчёлок, любит мёд и бережёт цветы.',
-        context: '«Кто пчелок уважает» stimulvibe — официальный звук TikTok с ноября 2025 года и главный мем осени 2026-го: простая строчка про пчёлок стала массовым челленджем.',
-        hostScript: 'Пчёлка, улей, мёд и ромашки. А теперь вспомните, кого в этой песенке уважают.',
-        hook: 'Пчёлка + улей + мёд.',
+        derivation: 'Строчка из песни: «Когда зима завьюжит и льдом покроет лужи, оденут пчёлы валенки и лягут в соты баиньки». Зима с льдом на лужах, пчёлы в валенках, сон в сотах и пчёлка с сердцем — «Кто пчелок уважает».',
+        context: '«Кто пчелок уважает» stimulvibe — официальный звук TikTok с ноября 2025 года и главный мем осени 2026-го: простая песенка про пчёлок в валенках стала массовым челленджем.',
+        hostScript: 'Лёд на лужах, пчёлы в валенках, сон в сотах и пчёлка с сердцем. Вспомните песенку: кого в ней уважают?',
+        hook: 'Зима + пчёлы в валенках + соты = «Кто пчелок уважает».',
       },
       {
         id: 'bank',
@@ -450,15 +477,15 @@ export const TOURS: Tour[] = [
         artist: 'ICEGERGERT & Zivert',
         year: '2025',
         tiles: [
-          { img: 'stock/bank-jar.jpg', label: 'банка', op: '− А', tone: 'amber' },
-          { img: 'stock/bank-money.jpg', label: 'деньги', op: '+', tone: 'mint' },
-          { img: 'stock/bank-gold.jpg', label: 'золото', op: '+', tone: 'coral' },
-          { img: 'stock/bank-safe.jpg', label: 'сейф', tone: 'violet' },
+          { art: 'bankHouse', label: 'здание банка', tone: 'amber' },
+          { art: 'queenAce', label: 'дама бьёт туз', tone: 'coral' },
+          { art: 'sunriseBridge', label: 'восход над Питером', tone: 'sky' },
+          { art: 'fireworks', label: 'салют над Питером', tone: 'violet' },
         ],
-        derivation: 'БАНКА − А + ДЕНЬГИ + ЗОЛОТО = БАНК. Банка без последней буквы, деньги и золото в сейфе — вот и банк.',
+        derivation: 'Припев целиком: «Я как будто бы банк, но я не коплю», «моя дама бьёт туз», «поднимаю sunrise, шлю в Питер салют». Здание банка с рублём, карточная дама бьёт туз, восход над разводным мостом и салют — это «БАНК».',
         context: '«БАНК» — дуэт ICEGERGERT и Zivert (2025), который российские стриминги назвали треком года: в коротких видео его поют и танцуют до сих пор.',
-        hostScript: 'Банка, деньги, золото и сейф. Уберите одну букву — и получится место, где всё это хранят.',
-        hook: 'Банка без «а» + деньги = банк.',
+        hostScript: 'Здание банка, карточная дама бьёт туз, восход над Питером и салют. Вспомните припев: «Я как будто бы банк, но я не коплю...». Что это за песня?',
+        hook: 'Банк + дама бьёт туз + восход + салют.',
       },
     ],
   },
