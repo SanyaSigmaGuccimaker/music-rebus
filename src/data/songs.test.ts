@@ -19,12 +19,18 @@ describe('content of Music Rebus', () => {
     const tiles = TOURS.flatMap((tour) => tour.songs.flatMap((song) => song.tiles));
     expect(tiles).toHaveLength(80);
     for (const tile of tiles) {
+      expect(tile.img, `no photo for ${tile.label}`).toBeTruthy();
+      const file = resolve(process.cwd(), 'public', tile.img as string);
+      expect(existsSync(file), `missing ${file}`).toBe(true);
+      expect(statSync(file).size).toBeGreaterThan(10_000);
       expect(tileArt(tile), `no picture for ${tile.label}`).toBeTruthy();
       expect(tile.label.trim().length).toBeGreaterThan(0);
     }
   });
 
-  it('never repeats the same picture across all 80 tiles', () => {
+  it('never repeats the same photo or picture across all 80 tiles', () => {
+    const imgs = TOURS.flatMap((tour) => tour.songs.flatMap((song) => song.tiles.map((tile) => tile.img)));
+    expect(new Set(imgs).size).toBe(80);
     const arts = TOURS.flatMap((tour) => tour.songs.flatMap((song) => song.tiles.map((tile) => tileArt(tile))));
     expect(new Set(arts).size).toBe(80);
   });
