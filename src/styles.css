@@ -2581,9 +2581,7 @@ a:focus-visible {
   font-size: 13.5px;
   font-weight: 600;
   line-height: 1.2;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
 }
 
 .host-song-text small {

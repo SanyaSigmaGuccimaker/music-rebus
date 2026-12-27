@@ -1332,6 +1332,32 @@ const ART: Record<TileArt, ReactNode> = {
 export function RebusArt({ art }: { art: TileArt }) {
   return (
     <svg className="rebus-art" viewBox="0 0 240 200" role="img" aria-hidden="true" focusable="false">
+      <circle cx="120" cy="96" r="82" fill={C.white} opacity="0.16" />
+      <circle cx="120" cy="96" r="58" fill={C.white} opacity="0.16" />
+      <ellipse cx="120" cy="190" rx="86" ry="9" fill={C.ink} opacity="0.1" />
+      <g stroke={C.ink} opacity="0.12" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M12 44 q6 -6 12 0 M12 54 q6 -6 12 0" fill="none" />
+        <path d="M216 160 q6 -6 12 0 M216 170 q6 -6 12 0" fill="none" />
+      </g>
+      <g fill={C.amber} opacity="0.85">
+        <path d="M26 34 l3.5 8 l8 3.5 l-8 3.5 l-3.5 8 l-3.5 -8 l-8 -3.5 l8 -3.5 Z" />
+        <path d="M214 26 l2.8 6 l6 2.8 l-6 2.8 l-2.8 6 l-2.8 -6 l-6 -2.8 l6 -2.8 Z" />
+        <circle cx="22" cy="150" r="3.2" />
+        <circle cx="218" cy="140" r="2.8" />
+      </g>
+      <g fill={C.ink} opacity="0.14">
+        <circle cx="54" cy="18" r="2.2" />
+        <circle cx="192" cy="14" r="2.2" />
+        <circle cx="232" cy="88" r="2.4" />
+        <circle cx="10" cy="92" r="2.4" />
+      </g>
+      <g opacity="0.35">
+        <Note x={30} y={72} s={0.75} color={C.ink} />
+        <Note x={204} y={64} s={0.7} color={C.ink} />
+      </g>
+      <g fill="none" stroke={C.ink} opacity="0.1" strokeWidth="2">
+        <ellipse cx="120" cy="96" rx="96" ry="90" />
+      </g>
       {ART[art]}
     </svg>
   );
